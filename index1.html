@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính Tích Các Số Chia Hết Cho 7 — Đặng Anh Tiến</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 460px;
+            padding: 32px;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #0f172a;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            color: #64748b;
+            font-size: 13.5px;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus {
+            border-color: #2563eb;
+        }
+        button[type="submit"] {
+            width: 100%;
+            padding: 13px;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+        }
+        button[type="submit"]:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+        .result-box {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border-left: 5px solid #2563eb;
+            color: #1e293b;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .result-box.error {
+            background: #fef2f2;
+            border-left-color: #ef4444;
+            color: #b91c1c;
+        }
+        .result-box.success {
+            background: #ecfdf5;
+            border-left-color: #10b981;
+            color: #065f46;
+        }
+        .footer-info {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <span class="badge">BÀI KIỂM TRA JAVASCRIPT</span>
+    <h2>Tính Tích Các Số Chia Hết Cho 7</h2>
+    <p class="subtitle">Nhập vào số đầu và số cuối để tính tích tất cả các số nguyên chia hết cho 7 trong khoảng đó.</p>
+
+    <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="soDau">Số đầu (a):</label>
+                <input type="number" id="soDau" placeholder="Ví dụ: 1" required>
+            </div>
+            <div class="form-group">
+                <label for="soCuoi">Số cuối (b):</label>
+                <input type="number" id="soCuoi" placeholder="Ví dụ: 25" required>
+            </div>
+        </div>
+        <button type="submit">Tính tích ngay</button>
+    </form>
+
+    <div id="ketQua" class="result-box">
+        Nhập khoảng số và nhấn <strong>Tính tích ngay</strong> để xem kết quả.
+    </div>
+
+    <div class="footer-info">
+        Sinh viên thực hiện: Đặng Anh Tiến — MSSV: 231A010532
+    </div>
+</div>
+
+<script>
+    function handleSubmit(event) {
+        event.preventDefault();
+
+        const rawA = document.getElementById("soDau").value;
+        const rawB = document.getElementById("soCuoi").value;
+        const boxKetQua = document.getElementById("ketQua");
+
+        const a = parseInt(rawA, 10);
+        const b = parseInt(rawB, 10);
+
+        boxKetQua.className = "result-box";
+
+        if (isNaN(a) || isNaN(b)) {
+            boxKetQua.classList.add("error");
+            boxKetQua.textContent = "Vui lòng nhập đầy đủ số đầu và số cuối hợp lệ!";
+            return;
+        }
+
+        if (a > b) {
+            boxKetQua.classList.add("error");
+            boxKetQua.textContent = `Lỗi: Số đầu (${a}) phải nhỏ hơn hoặc bằng số cuối (${b})!`;
+            return;
+        }
+
+        let tich = 1;
+        const danhSachSo = [];
+
+        for (let i = a; i <= b; i++) {
+            if (i % 7 === 0) {
+                tich *= i;
+                danhSachSo.push(i);
+            }
+        }
+
+        if (danhSachSo.length === 0) {
+            boxKetQua.classList.add("error");
+            boxKetQua.innerHTML = `Trong khoảng từ <strong>${a}</strong> đến <strong>${b}</strong> không có số nào chia hết cho 7.`;
+            console.log(`Khoảng [${a}, ${b}]: Không có số chia hết cho 7.`);
+        } else {
+            boxKetQua.classList.add("success");
+            const bieuThuc = danhSachSo.join(" × ");
+            const ketQuaHienThi = tich.toLocaleString("vi-VN");
+            boxKetQua.innerHTML = `
+                <div>Các số chia hết cho 7 trong [${a}, ${b}]: <strong>${danhSachSo.join(", ")}</strong></div>
+                <div style="margin-top:6px;">Phép tính: ${bieuThuc} = <strong style="font-size:18px;">${ketQuaHienThi}</strong></div>
+            `;
+            console.log(`Tích các số chia hết cho 7 từ ${a} đến ${b} là:`, tich);
+        }
+    }
+</script>
+
+</body>
+</html>
